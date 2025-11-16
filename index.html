@@ -1,0 +1,1120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Biogooglies - Discover celebrity biographies, net worth, and personal information about your favorite personalities.">
+    <meta name="keywords" content="biography, celebrities, net worth, actors, politicians, sports">
+    <meta name="author" content="Biogooglies">
+    <meta name="theme-color" content="#ffffff">
+    
+    <!-- Preconnect to Google Fonts (if needed) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" crossorigin>
+    <link rel="dns-prefetch" href="https://fonts.googleapis.com">
+    
+    <title>Biogooglies - Celebrity Biographies & Net Worth</title>
+    
+    <!-- ====================================
+         CRITICAL CSS - INLINE (Above the fold)
+         Optimized for LCP (Largest Contentful Paint)
+         ==================================== -->
+    <style>
+        /* ====================================
+           CRITICAL CSS - SYSTEM STYLES
+           ==================================== */
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        :root {
+            /* Light theme colors */
+            --bg-primary: #ffffff;
+            --bg-secondary: #f8fafc;
+            --text-primary: #1e293b;
+            --text-secondary: #64748b;
+            --border-color: #e2e8f0;
+            --primary-color: #6366f1;
+            --secondary-color: #8b5cf6;
+            
+            /* Spacing */
+            --spacing-xs: 0.25rem;
+            --spacing-sm: 0.5rem;
+            --spacing-md: 1rem;
+            --spacing-lg: 1.5rem;
+            --spacing-xl: 2rem;
+            
+            /* Typography */
+            --font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', sans-serif;
+            --font-size-base: 1rem;
+            --font-weight-normal: 400;
+            --font-weight-medium: 500;
+            --font-weight-semibold: 600;
+            --font-weight-bold: 700;
+            
+            /* Transitions */
+            --transition-fast: 150ms ease;
+            --transition-normal: 300ms ease;
+        }
+        
+        /* Dark theme */
+        @media (prefers-color-scheme: dark) {
+            :root {
+                --bg-primary: #0f172a;
+                --bg-secondary: #1e293b;
+                --text-primary: #f1f5f9;
+                --text-secondary: #cbd5e1;
+                --border-color: #334155;
+            }
+        }
+        
+        /* Override with data attribute */
+        [data-theme="dark"] {
+            --bg-primary: #0f172a;
+            --bg-secondary: #1e293b;
+            --text-primary: #f1f5f9;
+            --text-secondary: #cbd5e1;
+            --border-color: #334155;
+        }
+        
+        [data-theme="light"] {
+            --bg-primary: #ffffff;
+            --bg-secondary: #f8fafc;
+            --text-primary: #1e293b;
+            --text-secondary: #64748b;
+            --border-color: #e2e8f0;
+        }
+        
+        html {
+            scroll-behavior: smooth;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+        
+        body {
+            font-family: var(--font-family);
+            color: var(--text-primary);
+            background-color: var(--bg-primary);
+            line-height: 1.6;
+            font-size: var(--font-size-base);
+            transition: background-color var(--transition-normal), color var(--transition-normal);
+            overflow-x: hidden;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 var(--spacing-md);
+        }
+        
+        /* Theme Toggle Button Critical Styles */
+        .theme-toggle {
+            position: fixed;
+            top: var(--spacing-lg);
+            right: var(--spacing-lg);
+            z-index: 1000;
+            width: 44px;
+            height: 44px;
+            padding: var(--spacing-sm);
+            background-color: var(--bg-secondary);
+            color: var(--text-primary);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            cursor: pointer;
+            transition: background-color var(--transition-fast), 
+                        color var(--transition-fast),
+                        border-color var(--transition-fast);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            outline: 2px solid transparent;
+            outline-offset: 2px;
+        }
+        
+        .theme-toggle:hover {
+            background-color: var(--primary-color);
+            color: white;
+            border-color: var(--primary-color);
+        }
+        
+        .theme-toggle:focus-visible {
+            outline-color: var(--primary-color);
+        }
+        
+        .theme-toggle svg {
+            width: 20px;
+            height: 20px;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+        }
+        
+        .theme-toggle .sun-icon {
+            position: absolute;
+            opacity: 1;
+            transition: opacity var(--transition-fast);
+        }
+        
+        .theme-toggle .moon-icon {
+            position: absolute;
+            opacity: 0;
+            transition: opacity var(--transition-fast);
+        }
+        
+        [data-theme="dark"] .theme-toggle .sun-icon {
+            opacity: 0;
+        }
+        
+        [data-theme="dark"] .theme-toggle .moon-icon {
+            opacity: 1;
+        }
+        
+        /* Navbar Critical Styles */
+        .navbar {
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            background-color: var(--bg-primary);
+            border-bottom: 1px solid var(--border-color);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.02);
+        }
+        
+        .navbar-wrapper {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: var(--spacing-md) 0;
+            gap: var(--spacing-lg);
+        }
+        
+        .navbar-logo {
+            flex-shrink: 0;
+        }
+        
+        .logo-link {
+            font-size: 1.5rem;
+            font-weight: var(--font-weight-bold);
+            text-decoration: none;
+            color: var(--text-primary);
+            display: flex;
+            align-items: center;
+            gap: 4px;
+        }
+        
+        .logo-text {
+            color: var(--text-primary);
+        }
+        
+        .logo-highlight {
+            background: linear-gradient(135deg, #6366f1 0%, #8b5cf6 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .navbar-menu {
+            display: flex;
+            list-style: none;
+            gap: var(--spacing-xl);
+            align-items: center;
+            flex: 1;
+            justify-content: flex-end;
+        }
+        
+        .nav-link {
+            color: var(--text-primary);
+            text-decoration: none;
+            font-weight: var(--font-weight-medium);
+            padding: var(--spacing-sm) var(--spacing-md);
+        }
+        
+        .hamburger {
+            display: none;
+            flex-direction: column;
+            background: none;
+            border: none;
+            cursor: pointer;
+            padding: var(--spacing-sm);
+            gap: 5px;
+        }
+        
+        .hamburger-line {
+            width: 24px;
+            height: 2px;
+            background-color: var(--text-primary);
+            border-radius: 1px;
+            transition: all var(--transition-normal);
+        }
+        
+        @media (max-width: 768px) {
+            .hamburger {
+                display: flex;
+            }
+            
+            .navbar-menu {
+                display: none;
+            }
+            
+            .navbar-menu.active {
+                display: flex;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                right: 0;
+                flex-direction: column;
+                background-color: var(--bg-primary);
+                border-bottom: 1px solid var(--border-color);
+                padding: var(--spacing-md);
+                gap: var(--spacing-md);
+                width: 100%;
+            }
+        }
+        
+        /* Hero Critical Styles */
+        .hero {
+            position: relative;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 60px var(--spacing-md) var(--spacing-xl);
+            overflow: hidden;
+        }
+        
+        .hero-background {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(
+                135deg,
+                rgba(99, 102, 241, 0.08) 0%,
+                rgba(139, 92, 246, 0.04) 100%
+            );
+            pointer-events: none;
+            z-index: 0;
+        }
+        
+        .hero-content {
+            position: relative;
+            z-index: 1;
+            text-align: center;
+            max-width: 700px;
+            margin: 0 auto;
+        }
+        
+        .hero-title {
+            font-size: 3.5rem;
+            font-weight: var(--font-weight-bold);
+            line-height: 1.2;
+            color: var(--text-primary);
+            margin-bottom: var(--spacing-lg);
+            font-display: swap;
+        }
+        
+        .hero-subtitle {
+            font-size: 1.1rem;
+            color: var(--text-secondary);
+            margin-bottom: var(--spacing-xl);
+            font-weight: var(--font-weight-normal);
+            max-width: 500px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+    </style>
+    
+    <!-- Non-critical CSS (will load asynchronously) -->
+    <link rel="preload" href="#" as="style" onload="this.onload=null;this.rel='stylesheet'">
+</head>
+<body data-theme="light">
+    
+    <!-- ====================================
+         THEME TOGGLE BUTTON
+         ==================================== -->
+    <button 
+        id="themeToggle" 
+        class="theme-toggle" 
+        aria-label="Toggle dark mode"
+        title="Toggle light/dark mode"
+    >
+        <svg class="sun-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="5"></circle>
+            <line x1="12" y1="1" x2="12" y2="3"></line>
+            <line x1="12" y1="21" x2="12" y2="23"></line>
+            <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+            <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+            <line x1="1" y1="12" x2="3" y2="12"></line>
+            <line x1="21" y1="12" x2="23" y2="12"></line>
+            <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+            <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+        </svg>
+        <svg class="moon-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+        </svg>
+    </button>
+
+    <!-- ====================================
+         MAIN CONTENT
+         ==================================== -->
+    <main id="app">
+        
+        <!-- ====================================
+             SECTION 1: NAVIGATION BAR
+             ==================================== -->
+        <nav class="navbar" id="navbar">
+            <div class="container">
+                <div class="navbar-wrapper">
+                    <!-- Logo -->
+                    <div class="navbar-logo">
+                        <a href="/" class="logo-link" title="Biogooglies Home">
+                            <span class="logo-text">Bio</span><span class="logo-highlight">googlies</span>
+                        </a>
+                    </div>
+                    
+                    <!-- Desktop Menu -->
+                    <ul class="navbar-menu" id="navMenu">
+                        <li><a href="#home" class="nav-link">Home</a></li>
+                        <li><a href="#categories" class="nav-link">Categories</a></li>
+                        <li><a href="#trending" class="nav-link">Trending</a></li>
+                        <li><a href="#contact" class="nav-link">Contact</a></li>
+                    </ul>
+                    
+                    <!-- Mobile Hamburger Button -->
+                    <button 
+                        class="hamburger" 
+                        id="hamburger"
+                        aria-label="Toggle navigation menu"
+                        aria-expanded="false"
+                    >
+                        <span class="hamburger-line"></span>
+                        <span class="hamburger-line"></span>
+                        <span class="hamburger-line"></span>
+                    </button>
+                </div>
+            </div>
+        </nav>
+        
+        <!-- ====================================
+             SECTION 2: HERO SECTION
+             ==================================== -->
+        <section class="hero" id="hero">
+            <div class="hero-background"></div>
+            
+            <div class="container">
+                <div class="hero-content">
+                    <!-- Headline -->
+                    <h1 class="hero-title">
+                        Discover Celebrity<br>Biographies & Net Worth
+                    </h1>
+                    
+                    <!-- Subheadline -->
+                    <p class="hero-subtitle">
+                        Find detailed information about your favorite personalities
+                    </p>
+                    
+                    <!-- Search Bar -->
+                    <div class="search-wrapper">
+                        <div class="search-bar">
+                            <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <circle cx="11" cy="11" r="8"></circle>
+                                <path d="m21 21-4.35-4.35"></path>
+                            </svg>
+                            
+                            <input
+                                type="search"
+                                id="heroSearch"
+                                class="search-input"
+                                placeholder="Search celebrities, actors, politicians..."
+                                autocomplete="off"
+                                aria-label="Search celebrities"
+                            >
+                            
+                            <button class="search-button" id="searchBtn" aria-label="Search">
+                                <span>Search</span>
+                            </button>
+                        </div>
+                        
+                        <!-- Search Suggestions -->
+                        <div class="search-suggestions" id="searchSuggestions" role="listbox">
+                            <!-- Populated by JavaScript -->
+                        </div>
+                    </div>
+                    
+                    <!-- CTA Buttons -->
+                    <div class="hero-cta">
+                        <button class="btn btn-primary" id="exploreCategoriesBtn">
+                            Explore Categories
+                        </button>
+                        <button class="btn btn-secondary" id="viewTrendingBtn">
+                            View Trending
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+    </main>
+
+    <!-- ====================================
+         NON-CRITICAL CSS (Loaded after HTML)
+         ==================================== -->
+    <style>
+        /* ====================================
+           NAVBAR ADDITIONAL STYLES
+           ==================================== */
+        
+        .navbar.scrolled {
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+        }
+        
+        .navbar-logo {
+            transition: opacity var(--transition-fast);
+        }
+        
+        .logo-link {
+            transition: opacity var(--transition-fast);
+            padding: 8px;
+            border-radius: 8px;
+            outline: 2px solid transparent;
+            outline-offset: 2px;
+        }
+        
+        .logo-link:hover {
+            opacity: 0.8;
+        }
+        
+        .logo-link:focus-visible {
+            outline-color: var(--primary-color);
+        }
+        
+        .nav-link {
+            transition: color var(--transition-fast);
+            border-radius: 6px;
+            outline: 2px solid transparent;
+            outline-offset: 2px;
+            position: relative;
+        }
+        
+        .nav-link:hover {
+            color: var(--primary-color);
+        }
+        
+        .nav-link:focus-visible {
+            outline-color: var(--primary-color);
+        }
+        
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background-color: var(--primary-color);
+            transition: width var(--transition-normal);
+        }
+        
+        .nav-link:hover::after {
+            width: 100%;
+        }
+        
+        .hamburger:focus-visible {
+            outline-color: var(--primary-color);
+        }
+        
+        .hamburger:active {
+            transform: scale(0.95);
+        }
+        
+        .hamburger[aria-expanded="true"] .hamburger-line:nth-child(1) {
+            transform: rotate(45deg) translate(8px, 8px);
+        }
+        
+        .hamburger[aria-expanded="true"] .hamburger-line:nth-child(2) {
+            opacity: 0;
+        }
+        
+        .hamburger[aria-expanded="true"] .hamburger-line:nth-child(3) {
+            transform: rotate(-45deg) translate(7px, -7px);
+        }
+        
+        /* ====================================
+           HERO ADDITIONAL STYLES
+           ==================================== */
+        
+        .search-wrapper {
+            margin-bottom: var(--spacing-xl);
+            position: relative;
+        }
+        
+        .search-bar {
+            display: flex;
+            background-color: var(--bg-secondary);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            overflow: hidden;
+            padding: 4px;
+            gap: 8px;
+            transition: box-shadow var(--transition-normal), 
+                        border-color var(--transition-normal);
+            align-items: center;
+        }
+        
+        .search-bar:focus-within {
+            border-color: var(--primary-color);
+            box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.1);
+        }
+        
+        .search-icon {
+            width: 20px;
+            height: 20px;
+            color: var(--text-secondary);
+            flex-shrink: 0;
+            margin-left: var(--spacing-md);
+            pointer-events: none;
+        }
+        
+        .search-input {
+            flex: 1;
+            background: none;
+            border: none;
+            outline: none;
+            padding: var(--spacing-md);
+            font-size: 1rem;
+            color: var(--text-primary);
+            font-family: inherit;
+        }
+        
+        .search-input::placeholder {
+            color: var(--text-secondary);
+        }
+        
+        .search-button {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: white;
+            border: none;
+            padding: var(--spacing-md) var(--spacing-lg);
+            border-radius: 8px;
+            font-weight: var(--font-weight-semibold);
+            cursor: pointer;
+            font-size: 0.95rem;
+            white-space: nowrap;
+            transition: box-shadow var(--transition-fast), 
+                        transform var(--transition-fast);
+            margin-right: 4px;
+            outline: 2px solid transparent;
+            outline-offset: 2px;
+        }
+        
+        .search-button:hover {
+            box-shadow: 0 8px 16px rgba(99, 102, 241, 0.3);
+        }
+        
+        .search-button:focus-visible {
+            outline-color: white;
+        }
+        
+        .search-button:active {
+            transform: scale(0.98);
+        }
+        
+        .search-suggestions {
+            position: absolute;
+            top: 100%;
+            left: 0;
+            right: 0;
+            margin-top: 8px;
+            background-color: var(--bg-primary);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            max-height: 300px;
+            overflow-y: auto;
+            z-index: 1001;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            display: none;
+        }
+        
+        .search-suggestions.visible {
+            display: block;
+        }
+        
+        .suggestion-item {
+            padding: var(--spacing-md);
+            border-bottom: 1px solid var(--border-color);
+            cursor: pointer;
+            color: var(--text-secondary);
+            transition: background-color var(--transition-fast);
+        }
+        
+        .suggestion-item:last-child {
+            border-bottom: none;
+        }
+        
+        .suggestion-item:hover {
+            background-color: var(--bg-secondary);
+            color: var(--text-primary);
+        }
+        
+        .hero-cta {
+            display: flex;
+            gap: var(--spacing-md);
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+        
+        .btn {
+            padding: 0.75rem 1.5rem;
+            border-radius: 8px;
+            font-weight: var(--font-weight-semibold);
+            border: none;
+            cursor: pointer;
+            font-size: 1rem;
+            transition: all var(--transition-normal);
+            outline: 2px solid transparent;
+            outline-offset: 2px;
+        }
+        
+        .btn-primary {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: white;
+        }
+        
+        .btn-primary:hover {
+            box-shadow: 0 8px 16px rgba(99, 102, 241, 0.3);
+            transform: translateY(-2px);
+        }
+        
+        .btn-primary:focus-visible {
+            outline-color: var(--primary-color);
+        }
+        
+        .btn-secondary {
+            background-color: var(--bg-secondary);
+            color: var(--text-primary);
+            border: 2px solid var(--border-color);
+        }
+        
+        .btn-secondary:hover {
+            border-color: var(--primary-color);
+            color: var(--primary-color);
+        }
+        
+        .btn-secondary:focus-visible {
+            outline-color: var(--primary-color);
+        }
+        
+        /* ====================================
+           RESPONSIVE STYLES
+           ==================================== */
+        
+        @media (max-width: 768px) {
+            .navbar {
+                position: sticky;
+                top: 0;
+            }
+            
+            .navbar-wrapper {
+                padding: var(--spacing-sm) 0;
+            }
+            
+            .hero {
+                min-height: auto;
+                padding: 80px var(--spacing-md) var(--spacing-xl);
+            }
+            
+            .hero-title {
+                font-size: 2.5rem;
+            }
+            
+            .hero-subtitle {
+                font-size: 1rem;
+            }
+            
+            .search-input {
+                font-size: 16px; /* Prevents iOS zoom */
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .theme-toggle {
+                width: 40px;
+                height: 40px;
+                top: var(--spacing-md);
+                right: var(--spacing-md);
+            }
+            
+            .hero {
+                padding: 60px var(--spacing-md) var(--spacing-lg);
+                min-height: auto;
+            }
+            
+            .hero-title {
+                font-size: 1.75rem;
+                margin-bottom: var(--spacing-md);
+            }
+            
+            .hero-subtitle {
+                font-size: 0.95rem;
+                margin-bottom: var(--spacing-lg);
+            }
+            
+            .search-bar {
+                flex-direction: column;
+                padding: 8px;
+            }
+            
+            .search-button {
+                width: 100%;
+                margin-right: 0;
+                margin-bottom: 0;
+            }
+            
+            .hero-cta {
+                flex-direction: column;
+                gap: var(--spacing-sm);
+            }
+            
+            .btn {
+                width: 100%;
+            }
+        }
+        
+        @media (prefers-reduced-motion: reduce) {
+            * {
+                animation: none !important;
+                transition: none !important;
+            }
+        }
+        
+        [data-theme="dark"] .hero-background {
+            background: linear-gradient(
+                135deg,
+                rgba(99, 102, 241, 0.05) 0%,
+                rgba(139, 92, 246, 0.02) 100%
+            );
+        }
+    </style>
+
+    <!-- ====================================
+         JAVASCRIPT - DEFERRED EXECUTION
+         ==================================== -->
+    <script defer>
+        /* ====================================
+           THEME TOGGLE JAVASCRIPT
+           ==================================== */
+        
+        (function() {
+            'use strict';
+            
+            const STORAGE_KEY = 'biogooglies-theme';
+            const html = document.documentElement;
+            const themeToggle = document.getElementById('themeToggle');
+            
+            function getInitialTheme() {
+                const saved = localStorage.getItem(STORAGE_KEY);
+                if (saved) {
+                    return saved;
+                }
+                
+                if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
+                    return 'dark';
+                }
+                
+                return 'light';
+            }
+            
+            function setTheme(theme) {
+                html.setAttribute('data-theme', theme);
+                localStorage.setItem(STORAGE_KEY, theme);
+                
+                const metaThemeColor = document.querySelector('meta[name="theme-color"]');
+                if (metaThemeColor) {
+                    const color = theme === 'dark' ? '#0f172a' : '#ffffff';
+                    metaThemeColor.setAttribute('content', color);
+                }
+                
+                window.dispatchEvent(new CustomEvent('theme-changed', { detail: { theme } }));
+            }
+            
+            function toggleTheme() {
+                const currentTheme = html.getAttribute('data-theme');
+                const newTheme = currentTheme === 'dark' ? 'light' : 'dark';
+                setTheme(newTheme);
+            }
+            
+            function watchSystemTheme() {
+                if (!window.matchMedia) return;
+                
+                const darkModeQuery = window.matchMedia('(prefers-color-scheme: dark)');
+                
+                if (darkModeQuery.addEventListener) {
+                    darkModeQuery.addEventListener('change', (e) => {
+                        const userPreference = localStorage.getItem(STORAGE_KEY);
+                        if (!userPreference) {
+                            setTheme(e.matches ? 'dark' : 'light');
+                        }
+                    });
+                }
+            }
+            
+            function init() {
+                const theme = getInitialTheme();
+                setTheme(theme);
+                
+                if (themeToggle) {
+                    themeToggle.addEventListener('click', toggleTheme);
+                }
+                
+                watchSystemTheme();
+            }
+            
+            init();
+        })();
+        
+        /* ====================================
+           NAVBAR JAVASCRIPT
+           ==================================== */
+        
+        (function() {
+            'use strict';
+            
+            const navbar = document.getElementById('navbar');
+            const hamburger = document.getElementById('hamburger');
+            const navMenu = document.getElementById('navMenu');
+            const navLinks = document.querySelectorAll('.nav-link');
+            
+            function debounce(func, delay) {
+                let timeoutId;
+                return function(...args) {
+                    clearTimeout(timeoutId);
+                    timeoutId = setTimeout(() => func(...args), delay);
+                };
+            }
+            
+            function throttle(func, delay) {
+                let lastCall = 0;
+                return function(...args) {
+                    const now = Date.now();
+                    if (now - lastCall >= delay) {
+                        lastCall = now;
+                        func(...args);
+                    }
+                };
+            }
+            
+            function toggleMenu() {
+                const isOpen = hamburger.getAttribute('aria-expanded') === 'true';
+                hamburger.setAttribute('aria-expanded', !isOpen);
+                navMenu.classList.toggle('active');
+            }
+            
+            function closeMenu() {
+                hamburger.setAttribute('aria-expanded', 'false');
+                navMenu.classList.remove('active');
+            }
+            
+            function handleNavLinkClick(e) {
+                if (e.target.href.includes('#')) {
+                    closeMenu();
+                }
+            }
+            
+            let lastScrollY = 0;
+            function handleScroll() {
+                const scrollY = window.scrollY || window.pageYOffset;
+                
+                if (Math.abs(scrollY - lastScrollY) > 5) {
+                    lastScrollY = scrollY;
+                    
+                    if (scrollY > 10) {
+                        navbar.classList.add('scrolled');
+                    } else {
+                        navbar.classList.remove('scrolled');
+                    }
+                }
+            }
+            
+            function handleOutsideClick(e) {
+                const isMenuOpen = navMenu.classList.contains('active');
+                const isClickInside = navbar.contains(e.target);
+                
+                if (isMenuOpen && !isClickInside) {
+                    closeMenu();
+                }
+            }
+            
+            function init() {
+                if (hamburger) {
+                    hamburger.addEventListener('click', toggleMenu);
+                }
+                
+                navLinks.forEach(link => {
+                    link.addEventListener('click', handleNavLinkClick);
+                });
+                
+                window.addEventListener('scroll', throttle(handleScroll, 50), { passive: true });
+                
+                document.addEventListener('click', handleOutsideClick);
+                
+                document.addEventListener('keydown', (e) => {
+                    if (e.key === 'Escape') {
+                        closeMenu();
+                    }
+                });
+            }
+            
+            if (document.readyState === 'loading') {
+                document.addEventListener('DOMContentLoaded', init);
+            } else {
+                init();
+            }
+        })();
+        
+        /* ====================================
+           HERO SECTION JAVASCRIPT
+           ==================================== */
+        
+        (function() {
+            'use strict';
+            
+            const heroSearch = document.getElementById('heroSearch');
+            const searchBtn = document.getElementById('searchBtn');
+            const searchSuggestions = document.getElementById('searchSuggestions');
+            const exploreCategoriesBtn = document.getElementById('exploreCategoriesBtn');
+            const viewTrendingBtn = document.getElementById('viewTrendingBtn');
+            
+            const celebrities = [
+                { name: 'Vera Bedi', category: 'bollywood' },
+                { name: 'Nimrat Khaira', category: 'music' },
+                { name: 'Shahneel Gill', category: 'other' },
+                { name: 'Harsh Gujral', category: 'other' },
+                { name: 'Tina Datta', category: 'bollywood' },
+                { name: 'Saket Gokhale', category: 'tech' },
+                { name: 'Vijeta Deol', category: 'bollywood' },
+                { name: 'Anoushka Nara Giltsoff', category: 'other' },
+            ];
+            
+            function debounce(func, delay) {
+                let timeoutId;
+                return function(...args) {
+                    clearTimeout(timeoutId);
+                    timeoutId = setTimeout(() => func(...args), delay);
+                };
+            }
+            
+            function getSuggestions(query) {
+                if (!query || query.length < 2) {
+                    return [];
+                }
+                
+                return celebrities
+                    .filter(person =>
+                        person.name.toLowerCase().includes(query.toLowerCase())
+                    )
+                    .slice(0, 5)
+                    .map(person => person.name);
+            }
+            
+            function displaySuggestions(query) {
+                const suggestions = getSuggestions(query);
+                
+                if (!suggestions.length) {
+                    searchSuggestions.classList.remove('visible');
+                    return;
+                }
+                
+                const html = suggestions
+                    .map(suggestion =>
+                        `<div class="suggestion-item" data-suggestion="${suggestion}">${suggestion}</div>`
+                    )
+                    .join('');
+                
+                searchSuggestions.innerHTML = html;
+                searchSuggestions.classList.add('visible');
+                
+                searchSuggestions.querySelectorAll('.suggestion-item').forEach(item => {
+                    item.addEventListener('click', () => {
+                        heroSearch.value = item.dataset.suggestion;
+                        performSearch();
+                    });
+                });
+            }
+            
+            function clearSuggestions() {
+                searchSuggestions.classList.remove('visible');
+                searchSuggestions.innerHTML = '';
+            }
+            
+            function performSearch() {
+                const query = heroSearch.value.trim();
+                
+                if (!query) {
+                    clearSuggestions();
+                    return;
+                }
+                
+                window.dispatchEvent(new CustomEvent('hero-search', {
+                    detail: { query }
+                }));
+                
+                clearSuggestions();
+                alert(`Searching for: ${query}\n\nNext sections will display dynamic results!`);
+            }
+            
+            const debouncedSearch = debounce((e) => {
+                displaySuggestions(e.target.value);
+            }, 300);
+            
+            function init() {
+                if (heroSearch) {
+                    heroSearch.addEventListener('input', debouncedSearch);
+                    heroSearch.addEventListener('keypress', (e) => {
+                        if (e.key === 'Enter') {
+                            performSearch();
+                        }
+                    });
+                }
+                
+                if (searchBtn) {
+                    searchBtn.addEventListener('click', performSearch);
+                }
+                
+                if (exploreCategoriesBtn) {
+                    exploreCategoriesBtn.addEventListener('click', () => {
+                        alert('Categories section coming next!\nScroll down to see more.');
+                    });
+                }
+                
+                if (viewTrendingBtn) {
+                    viewTrendingBtn.addEventListener('click', () => {
+                        alert('Trending biographies section coming next!\nScroll down to see more.');
+                    });
+                }
+                
+                document.addEventListener('click', (e) => {
+                    if (e.target !== heroSearch) {
+                        clearSuggestions();
+                    }
+                });
+                
+                document.addEventListener('keydown', (e) => {
+                    if (e.key === 'Escape') {
+                        clearSuggestions();
+                    }
+                });
+            }
+            
+            if (document.readyState === 'loading') {
+                document.addEventListener('DOMContentLoaded', init);
+            } else {
+                init();
+            }
+        })();
+    </script>
+
+</body>
+</html>
